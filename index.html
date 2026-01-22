@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Werewolf GM - 41 Ultimate Roles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&family=Cinzel:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="theme-main text-gray-300 pb-10">
+    <div class="container mx-auto px-4 py-4 max-w-6xl">
+      <!-- Header -->
+      <header class="flex justify-between items-center mb-6">
+        <div>
+          <h1 class="text-2xl font-header font-bold text-red-500">
+            WEREWOLF GM
+          </h1>
+          <div class="glass-panel w-fit p-1 rounded-lg flex justify-center gap-4 mt-1">
+            <button
+              onclick="switchTab('game')"
+              id="nav-game"
+              class="tab-btn active text-xs font-bold uppercase pb-1"
+              data-t="nav_game"
+            >
+              GAME
+            </button>
+            <button
+              onclick="switchTab('wiki')"
+              id="nav-wiki"
+              class="tab-btn text-xs font-bold uppercase pb-1"
+              data-t="nav_wiki"
+            >
+              ROLES WIKI
+            </button>
+          </div>
+        </div>
+        <div class="flex bg-black/30 rounded-lg p-1">
+          <button
+            onclick="setLanguage('th')"
+            id="btn-th"
+            class="px-3 py-1 rounded-md text-[10px] font-bold bg-red-600 text-white"
+          >
+            TH
+          </button>
+          <button
+            onclick="setLanguage('en')"
+            id="btn-en"
+            class="px-3 py-1 rounded-md text-[10px] font-bold text-gray-400"
+          >
+            EN
+          </button>
+        </div>
+      </header>
+
+      <!-- MAIN GAME -->
+      <div id="tab-game-content">
+        <main class="glass-panel p-4 md:p-8">
+          <!-- STEP 1: PLAYERS -->
+          <div id="step-1" class="step-content active">
+            <div class="max-w-xl mx-auto space-y-4">
+              <h2 class="text-lg font-bold" data-t="s1_title">
+                1. รายชื่อผู้เล่น
+              </h2>
+              <textarea
+                id="player-input"
+                class="w-full h-48 rounded-xl p-4 bg-black/10 border border-white/10 outline-none focus:border-red-500 text-white"
+                placeholder="ใส่ชื่อผู้เล่น บรรทัดละ 1 คน..."
+              ></textarea>
+              <button
+                onclick="goToStep(2)"
+                id="btn-confirm-players"
+                class="w-full py-3 bg-red-600 text-white rounded-xl font-bold uppercase shadow-lg hover:bg-red-700 transition"
+                data-t="btn_confirm"
+              >
+                ยืนยัน
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: ROLES CONFIG -->
+          <div id="step-2" class="step-content">
+            <div class="flex justify-between items-center mb-4">
+              <h2 class="text-lg font-bold" data-t="s2_title">2. เลือกบทบาท</h2>
+              <div
+                class="text-right bg-black/20 px-3 py-1 rounded-lg border border-white/5"
+              >
+                <span
+                  id="role-count-display"
+                  class="text-xl font-bold text-red-500"
+                  >0</span
+                >
+                <span class="opacity-50 text-xs"
+                  >/ <span class="player-total-count">0</span></span
+                >
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <input
+                type="text"
+                id="role-search"
+                oninput="filterRoles()"
+                class="w-full p-3 bg-black/20 border border-white/10 rounded-lg text-sm outline-none focus:border-red-500"
+                placeholder="ค้นหาชื่อบทบาท..."
+              />
+            </div>
+
+            <div
+              id="role-settings"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mb-6 max-h-[50vh] overflow-y-auto pr-2 custom-scrollbar"
+            >
+              <!-- Roles populated by JS -->
+            </div>
+
+            <div class="flex gap-3">
+              <button
+                onclick="goToStep(1)"
+                class="flex-1 py-3 bg-slate-700 rounded-xl font-bold"
+                data-t="btn_back"
+              >
+                กลับ
+              </button>
+              <button
+                onclick="generateRoles()"
+                id="btn-generate"
+                class="flex-1 py-3 bg-red-600 text-white rounded-xl font-bold uppercase shadow-lg"
+                data-t="btn_generate"
+              >
+                สุ่มบทบาท
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: REVEAL -->
+          <div id="step-3" class="step-content">
+            <h2 class="text-center text-lg font-bold mb-4" data-t="s3_title">
+              แจ้งบทบาทแก่ผู้เล่น
+            </h2>
+            <div
+              id="reveal-list"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mb-6"
+            ></div>
+            <button
+              onclick="goToStep(4)"
+              class="w-full py-4 bg-red-600 text-white rounded-xl font-bold text-lg shadow-xl uppercase"
+              data-t="btn_start"
+            >
+              เริ่มเกม
+            </button>
+          </div>
+
+          <!-- STEP 4: BOARD -->
+          <div id="step-4" class="step-content">
+            <div class="flex justify-between items-center mb-6">
+              <div class="flex items-center gap-4">
+                <button
+                  onclick="toggleTime()"
+                  id="time-btn"
+                  class="w-12 h-12 rounded-full bg-red-600 text-white text-xl shadow-lg flex items-center justify-center"
+                >
+                  🌙
+                </button>
+                <h3
+                  id="day-label"
+                  class="text-xl font-bold font-header text-red-500"
+                >
+                  Night 1
+                </h3>
+              </div>
+              <button
+                onclick="goToStep(5)"
+                id="btn-end-game"
+                class="text-[10px] font-bold text-red-500 border border-red-500/30 px-3 py-1 rounded-lg uppercase hover:bg-red-500/10"
+                data-t="btn_end"
+              >
+                End Game
+              </button>
+            </div>
+            <div
+              id="game-board"
+              class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"
+            ></div>
+          </div>
+
+          <!-- STEP 5: SUMMARY -->
+          <div id="step-5" class="step-content text-center py-6">
+            <div class="mb-8">
+              <span
+                class="text-xs font-bold uppercase tracking-[0.2em] text-red-500"
+                data-t="game_over"
+                >Game Over</span
+              >
+              <h2
+                id="winner-text"
+                class="text-5xl font-header font-black mt-2 mb-4"
+              >
+                WEREWOLF WINS
+              </h2>
+            </div>
+            <div
+              id="final-stats"
+              class="max-w-2xl mx-auto space-y-3 mb-8 text-left"
+            >
+              <!-- Stats injected here -->
+            </div>
+            <button
+              onclick="location.reload()"
+              id="btn-new-game"
+              class="px-10 py-4 bg-red-600 text-white rounded-full font-bold uppercase shadow-2xl hover:bg-red-700 transition transform hover:scale-105"
+              data-t="btn_new"
+            >
+              New Game
+            </button>
+          </div>
+        </main>
+      </div>
+
+      <!-- WIKI -->
+      <div id="tab-wiki-content" class="hidden">
+        <div class="glass-panel p-4">
+          <div
+            class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6"
+          >
+            <h2
+              class="text-xl font-bold text-red-500 font-header"
+              data-t="wiki_title"
+            >
+              คัมภีร์บทบาท
+            </h2>
+            <input
+              type="text"
+              id="wiki-search"
+              oninput="filterWiki()"
+              class="p-3 bg-black/20 border border-white/10 rounded-lg text-sm w-full md:w-1/2 outline-none focus:border-red-500"
+              placeholder="ค้นหาความสามารถ..."
+            />
+          </div>
+          <div
+            id="wiki-list"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div
+      id="action-modal"
+      class="fixed inset-0 bg-black/90 hidden items-center justify-center z-50 p-4 backdrop-blur-md"
+    >
+      <div
+        class="glass-panel w-full max-w-sm p-6 border-2 border-red-500/30 animate-in fade-in zoom-in duration-200"
+      >
+        <div
+          id="modal-img-container"
+          class="mb-4 aspect-square bg-slate-800 rounded-xl overflow-hidden hidden"
+        >
+          <img id="modal-role-img" src="" class="w-full h-full object-cover" />
+        </div>
+        <div class="text-center mb-4">
+          <h3 id="modal-player-name" class="text-2xl font-bold">Name</h3>
+          <div
+            id="modal-role-badge"
+            class="inline-block px-3 py-1 rounded-full bg-red-500/20 text-red-500 text-xs font-bold uppercase mt-1"
+          >
+            Role
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-2 mb-6">
+          <button
+            onclick="applyEffect('killed')"
+            class="bg-black/40 hover:bg-red-900/40 p-3 rounded-xl text-center transition"
+          >
+            <span class="block text-xl">🩸</span
+            ><span class="text-[8px] uppercase" data-t="act_kill">Kill</span>
+          </button>
+          <button
+            onclick="applyEffect('saved')"
+            class="bg-black/40 hover:bg-emerald-900/40 p-3 rounded-xl text-center transition"
+          >
+            <span class="block text-xl">🧪</span
+            ><span class="text-[8px] uppercase" data-t="act_save">Save</span>
+          </button>
+          <button
+            onclick="applyEffect('checked')"
+            class="bg-black/40 hover:bg-blue-900/40 p-3 rounded-xl text-center transition"
+          >
+            <span class="block text-xl">👁️</span
+            ><span class="text-[8px] uppercase" data-t="act_check">Check</span>
+          </button>
+          <button
+            onclick="applyEffect('cursed')"
+            class="bg-black/40 hover:bg-purple-900/40 p-3 rounded-xl text-center transition"
+          >
+            <span class="block text-xl">🔥</span
+            ><span class="text-[8px] uppercase" data-t="act_curse">Curse</span>
+          </button>
+        </div>
+        <button
+          id="dead-btn"
+          onclick="toggleDead()"
+          class="w-full py-4 bg-red-600 text-white rounded-xl font-bold text-sm mb-4 uppercase tracking-widest shadow-lg active:scale-95 transition"
+        >
+          Eliminate Player
+        </button>
+        <button
+          onclick="closeModal()"
+          class="w-full text-xs text-gray-500 uppercase font-bold tracking-widest py-2"
+          data-t="btn_close"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+
+    <script src="source.js"></script>
+  </body>
+</html>
