@@ -11,7 +11,7 @@ const allRoles = [
       th: "เลือกฆ่าชาวบ้าน 1 คนในตอนกลางคืน",
       en: "Eat one villager each night.",
     },
-    img: "/img/Roles/werewolf.png",
+    img: "/img/Roles/Werewolf.png",
   },
   {
     id: "alpha_wolf",
