@@ -729,7 +729,7 @@ function renderRevealList() {
     list.innerHTML += `
                 <div class="p-3 bg-black/20 rounded-xl border-l-4 border-red-500 flex justify-between items-center animate-in slide-in-from-right duration-300" style="animation-delay: ${p.id * 50}ms">
                     <span class="font-bold text-sm">${p.name}</span>
-                    <span class="${r.color} font-bold text-sm">${r.img} ${r.name[lang]}</span>
+                    <span class="${r.color} font-bold text-sm">${r.icon} ${r.name[lang]}</span>
                 </div>`;
   });
 }
