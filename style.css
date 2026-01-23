@@ -3,23 +3,31 @@
     --day-bg: url('./img/background/daylight.png');
     --main-bg: url('./img/background/werewolfBG.png');
     --accent: #ef4444;
+    --glass-blur: 50px;
 }
 
+/* Base */
+* { box-sizing: border-box; }
 body {
     font-family: 'Kanit', sans-serif;
-    transition: background-color 0.5s ease;
+    transition: background-color 0.5s ease, color 0.2s ease;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
+/* Header font */
 .font-header {
     font-family: 'Cinzel', serif;
 }
 
+/* Theme backgrounds */
 body.theme-main {
     background-image: var(--main-bg);
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
+    color: #e6eef8;
 }
 
 body.theme-night {
@@ -32,80 +40,143 @@ body.theme-day {
     color: #0f172a;
 }
 
+/* Glass panel - tuned for responsiveness */
 .glass-panel {
-    backdrop-filter: blur(50px);
-    border-radius: 1.5rem;
-    transition: all 0.3s ease;
+    backdrop-filter: blur(var(--glass-blur));
+    border-radius: 1rem;
+    transition: all 0.25s ease;
+    background: rgba(15, 23, 42, 0.5); /* fallback */
 }
 
+/* Theme-specific glass styles */
 .theme-night .glass-panel {
     background: rgba(30, 41, 59, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .theme-day .glass-panel {
     background: rgba(255, 255, 255, 0.9);
     border: 1px solid rgba(0, 0, 0, 0.05);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
+/* Player card */
 .player-card {
-    border-radius: 1rem;
+    border-radius: 0.75rem;
     transition: all 0.2s ease;
     border-width: 2px;
     position: relative;
     overflow: hidden;
+    padding: 0.75rem;
+    min-height: 5.25rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
 }
 
-.theme-night .player-card {
-    background: #1e293b;
-    border-color: #334155;
-}
-
-.theme-day .player-card {
-    background: #ffffff;
-    border-color: #e2e8f0;
-}
-
+/* dead state */
 .player-card.dead {
-    opacity: 0.3;
+    opacity: 0.45;
     filter: grayscale(1);
 }
 
-.step-content {
-    display: none;
-}
-
-.step-content.active {
-    display: block;
-    animation: fadeIn 0.3s ease-out;
-}
+/* step content show/hide */
+.step-content { display: none; }
+.step-content.active { display: block; animation: fadeIn 0.2s ease-out; }
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
+/* Tab active underlines */
 .tab-btn.active {
     border-bottom: 3px solid var(--accent);
     color: var(--accent);
 }
 
+/* role badge */
 .role-badge {
     font-size: 0.65rem;
     padding: 1px 6px;
-    border-radius: 4px;
+    border-radius: 6px;
     font-weight: bold;
     text-transform: uppercase;
 }
 
+/* Remove spinner for number */
 input[type=number]::-webkit-inner-spin-button,
-input[type=number]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+    :root { --glass-blur: 6px; } /* less blur on phones for perf */
+    .glass-panel { border-radius: 0.75rem; padding: 0.5rem; }
+    .container { padding-left: 0.75rem; padding-right: 0.75rem; }
+    h1 { font-size: 1.25rem; }
+    .player-card { min-height: 4.5rem; padding: 0.6rem; }
+    textarea#player-input { height: 10rem; } /* mobile textarea override */
+    .player-total-count, #role-count-display { font-size: 1rem; }
+    .tab-btn { padding-left: 0.5rem; padding-right: 0.5rem; }
+    /* reduce modal max blur */
+    #action-modal { backdrop-filter: blur(3px); }
 }
+
+/* small tablets and up */
+@media (min-width: 641px) and (max-width: 1023px) {
+    :root { --glass-blur: 18px; }
+    .glass-panel { padding: 1rem; }
+    textarea#player-input { height: 11.5rem; }
+    .player-card { min-height: 5rem; }
+}
+
+/* desktops */
+@media (min-width: 1024px) {
+    :root { --glass-blur: 50px; }
+    .glass-panel { padding: 1.25rem; border-radius: 1.25rem; }
+}
+
+/* role list scrolling visuals */
+.custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 999px; }
+
+/* reveal list animations: keep them lightweight */
+.reveal-item { transition: transform 0.18s ease, opacity 0.18s ease; }
+
+/* modal overrides (responsive) */
+#action-modal {
+    display: none; /* JS toggles inline style.display, but keep default hidden */
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+#action-modal .glass-panel {
+    max-width: 520px;
+    width: 100%;
+    margin: 0 12px;
+}
+
+#modal-img-container { width: 100%; max-height: 320px; overflow: hidden; border-radius: 0.75rem; }
+
+/* smaller devices: modal full width */
+@media (max-width: 640px) {
+    #action-modal .glass-panel { max-width: 420px; padding: 1rem; }
+    #modal-img-container { max-height: 260px; }
+}
+
+/* game-board responsive card sizes */
+#game-board .player-card { font-size: 0.9rem; }
+@media (min-width: 1024px) {
+    #game-board .player-card { font-size: 1rem; }
+}
+
+/* fine tune headings and smaller text */
+h1 { letter-spacing: 0.4px; }
+h2, h3, h4 { line-height: 1.15; }
+
+/* utility helpers used in markup */
+.w-fit { width: fit-content; }
