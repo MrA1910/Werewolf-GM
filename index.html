@@ -4,8 +4,9 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
+
     <title>Werewolf GM - 41 Ultimate Roles</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
@@ -18,12 +19,16 @@
     <div class="container mx-auto px-4 py-4 max-w-6xl">
       <!-- Header -->
       <!-- changed to stack on small screens -->
-      <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+      <header
+        class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4"
+      >
         <div class="w-full md:w-auto">
           <h1 class="text-2xl md:text-3xl font-header font-bold text-red-500">
             WEREWOLF GM
           </h1>
-          <div class="glass-panel inline-flex p-1 rounded-lg items-center gap-2 mt-2">
+          <div
+            class="glass-panel inline-flex p-1 rounded-lg items-center gap-2 mt-2"
+          >
             <button
               onclick="switchTab('game')"
               id="nav-game"
@@ -90,7 +95,9 @@
 
           <!-- STEP 2: ROLES CONFIG -->
           <div id="step-2" class="step-content">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3">
+            <div
+              class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3"
+            >
               <h2 class="text-lg font-bold" data-t="s2_title">2. เลือกบทบาท</h2>
               <div
                 class="text-right bg-black/20 px-3 py-1 rounded-lg border border-white/5"
@@ -118,7 +125,7 @@
 
             <div
               id="role-settings"
-              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mb-6 max-h-[50vh] sm:max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mb-6 max-h-[50dvh] sm:max-h-[60dvh] overflow-y-auto pr-2 custom-scrollbar"
             >
               <!-- Roles populated by JS -->
             </div>
@@ -162,7 +169,9 @@
 
           <!-- STEP 4: BOARD -->
           <div id="step-4" class="step-content">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+            <div
+              class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4"
+            >
               <div class="flex items-center gap-4">
                 <button
                   onclick="toggleTime()"

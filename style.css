@@ -1,3 +1,9 @@
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+
 :root {
     --night-bg: url('./img/background/night.png');
     --day-bg: url('./img/background/daylight.png');
@@ -26,9 +32,21 @@ body.theme-main {
     background-image: var(--main-bg);
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
-    color: #e6eef8;
 }
+
+/* iOS Safari fix */
+@supports (-webkit-touch-callout: none) {
+    body.theme-main {
+        background-attachment: scroll;
+    }
+}
+
+/* iOS flexbox overflow fix */
+.flex {
+    min-height: 0;
+}
+
+
 
 body.theme-night {
     background-image: var(--night-bg);
@@ -148,11 +166,14 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin
 
 /* modal overrides (responsive) */
 #action-modal {
-    display: none; /* JS toggles inline style.display, but keep default hidden */
-    align-items: center;
-    justify-content: center;
+    display: none;
+    position: fixed;
+    inset: 0;
     z-index: 50;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
 }
+
 
 #action-modal .glass-panel {
     max-width: 520px;
