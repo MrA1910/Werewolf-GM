@@ -515,6 +515,10 @@ const i18n = {
     act_save: "ช่วย",
     act_check: "ตรวจ",
     act_curse: "สาป",
+    act_kickoff: "ไล่ออก",
+    act_protect: "ป้องกัน",
+    act_match: "จับคู่",
+    act_copy: "ก๊อปปี้",
     night: "กลางคืน",
     day: "กลางวัน",
     wolf_win: "ทีมหมาป่าชนะ!",
@@ -546,6 +550,10 @@ const i18n = {
     act_save: "Save",
     act_check: "Check",
     act_curse: "Curse",
+    act_kickoff: "Kickoff",
+    act_protect: "Protect",
+    act_match: "Match",
+    act_copy: "Copy",
     night: "Night",
     day: "Day",
     wolf_win: "WEREWOLF WINS!",
@@ -762,6 +770,11 @@ function renderGameBoard() {
           saved: "🧪",
           checked: "👁️",
           cursed: "🔥",
+          kickoff: "🦵",
+          protect: "🛡️",
+          match: "💑",
+          copy: "📋",
+
         };
         return `<span class="text-xs drop-shadow-md">${icons[e]}</span>`;
       })

@@ -265,7 +265,7 @@ input[type=number]::-webkit-outer-spin-button {
 
 
 #action-modal .glass-panel {
-    max-width: 520px;
+    max-width: max-content;
     width: 100%;
     margin: 0 12px;
 }
@@ -280,7 +280,9 @@ input[type=number]::-webkit-outer-spin-button {
 /* smaller devices: modal full width */
 @media (max-width: 640px) {
     #action-modal .glass-panel {
-        max-width: 420px;
+        max-width: max-content;
+        width: 100%;
+        margin: 0 12px;
         padding: 1rem;
     }
 
