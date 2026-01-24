@@ -1,4 +1,3 @@
-
 html {
     -webkit-text-size-adjust: 100%;
 }
@@ -13,13 +12,22 @@ html {
 }
 
 /* Base */
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: 'Kanit', sans-serif;
     transition: background-color 0.5s ease, color 0.2s ease;
     overflow-x: hidden;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+    flex-shrink: 0;
 }
 
 /* Header font */
@@ -63,7 +71,10 @@ body.theme-day {
     backdrop-filter: blur(var(--glass-blur));
     border-radius: 1rem;
     transition: all 0.25s ease;
-    background: rgba(15, 23, 42, 0.5); /* fallback */
+    background: rgba(15, 23, 42, 0.5);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    /* fallback */
 }
 
 /* Theme-specific glass styles */
@@ -87,11 +98,11 @@ body.theme-day {
     overflow: hidden;
     padding: 0.75rem;
     min-height: 5.25rem;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
 }
 
 /* dead state */
@@ -101,12 +112,25 @@ body.theme-day {
 }
 
 /* step content show/hide */
-.step-content { display: none; }
-.step-content.active { display: block; animation: fadeIn 0.2s ease-out; }
+.step-content {
+    display: none;
+}
+
+.step-content.active {
+    display: block;
+    animation: fadeIn 0.2s ease-out;
+}
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Tab active underlines */
@@ -126,43 +150,108 @@ body.theme-day {
 
 /* Remove spinner for number */
 input[type=number]::-webkit-inner-spin-button,
-input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
 
 /* Responsive tweaks */
 @media (max-width: 640px) {
-    :root { --glass-blur: 6px; } /* less blur on phones for perf */
-    .glass-panel { border-radius: 0.75rem; padding: 0.5rem; }
-    .container { padding-left: 0.75rem; padding-right: 0.75rem; }
-    h1 { font-size: 1.25rem; }
-    .player-card { min-height: 4.5rem; padding: 0.6rem; }
-    textarea#player-input { height: 10rem; } /* mobile textarea override */
-    .player-total-count, #role-count-display { font-size: 1rem; }
-    .tab-btn { padding-left: 0.5rem; padding-right: 0.5rem; }
+    :root {
+        --glass-blur: 6px;
+    }
+
+    /* less blur on phones for perf */
+    .glass-panel {
+        border-radius: 0.75rem;
+        padding: 0.5rem;
+    }
+
+    .container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    h1 {
+        font-size: 1.25rem;
+    }
+
+    .player-card {
+        min-height: 4.5rem;
+        padding: 0.6rem;
+    }
+
+    textarea#player-input {
+        height: 10rem;
+    }
+
+    /* mobile textarea override */
+    .player-total-count,
+    #role-count-display {
+        font-size: 1rem;
+    }
+
+    .tab-btn {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
     /* reduce modal max blur */
-    #action-modal { backdrop-filter: blur(3px); }
+    #action-modal {
+        backdrop-filter: blur(3px);
+    }
 }
 
 /* small tablets and up */
 @media (min-width: 641px) and (max-width: 1023px) {
-    :root { --glass-blur: 18px; }
-    .glass-panel { padding: 1rem; }
-    textarea#player-input { height: 11.5rem; }
-    .player-card { min-height: 5rem; }
+    :root {
+        --glass-blur: 18px;
+    }
+
+    .glass-panel {
+        padding: 1rem;
+    }
+
+    textarea#player-input {
+        height: 11.5rem;
+    }
+
+    .player-card {
+        min-height: 5rem;
+    }
 }
 
 /* desktops */
 @media (min-width: 1024px) {
-    :root { --glass-blur: 50px; }
-    .glass-panel { padding: 1.25rem; border-radius: 1.25rem; }
+    :root {
+        --glass-blur: 50px;
+    }
+
+    .glass-panel {
+        padding: 1.25rem;
+        border-radius: 1.25rem;
+    }
 }
 
 /* role list scrolling visuals */
-.custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
-.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 999px; }
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 999px;
+}
 
 /* reveal list animations: keep them lightweight */
-.reveal-item { transition: transform 0.18s ease, opacity 0.18s ease; }
+.reveal-item {
+    transition: transform 0.18s ease, opacity 0.18s ease;
+}
 
 /* modal overrides (responsive) */
 #action-modal {
@@ -181,23 +270,48 @@ input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin
     margin: 0 12px;
 }
 
-#modal-img-container { width: 100%; max-height: 320px; overflow: hidden; border-radius: 0.75rem; }
+#modal-img-container {
+    width: 100%;
+    max-height: 320px;
+    overflow: hidden;
+    border-radius: 0.75rem;
+}
 
 /* smaller devices: modal full width */
 @media (max-width: 640px) {
-    #action-modal .glass-panel { max-width: 420px; padding: 1rem; }
-    #modal-img-container { max-height: 260px; }
+    #action-modal .glass-panel {
+        max-width: 420px;
+        padding: 1rem;
+    }
+
+    #modal-img-container {
+        max-height: 260px;
+    }
 }
 
 /* game-board responsive card sizes */
-#game-board .player-card { font-size: 0.9rem; }
+#game-board .player-card {
+    font-size: 0.9rem;
+}
+
 @media (min-width: 1024px) {
-    #game-board .player-card { font-size: 1rem; }
+    #game-board .player-card {
+        font-size: 1rem;
+    }
 }
 
 /* fine tune headings and smaller text */
-h1 { letter-spacing: 0.4px; }
-h2, h3, h4 { line-height: 1.15; }
+h1 {
+    letter-spacing: 0.4px;
+}
+
+h2,
+h3,
+h4 {
+    line-height: 1.15;
+}
 
 /* utility helpers used in markup */
-.w-fit { width: fit-content; }
+.w-fit {
+    width: fit-content;
+}

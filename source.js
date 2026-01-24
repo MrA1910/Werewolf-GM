@@ -639,7 +639,7 @@ function renderRoleSettings(query = "") {
       container.innerHTML += `
                     <div class="flex items-center justify-between p-3 rounded-xl bg-black/20 border border-white/5 hover:bg-black/30 transition">
                         <div class="flex items-center gap-3 overflow-hidden">
-                            <span class="w-20 h-30 text-xl">${r.img ? `<img src="${r.img}" class="w-fit h-fit object-cover rounded-lg">` : r.icon}</span>
+                            <span class="w-20 h-32 text-xl">${r.img ? `<img src="${r.img}" class="w-full h-full object-cover rounded-lg">` : r.icon}</span>
                             <span class="text-xs font-bold truncate">${r.name[lang]}</span>
                         </div>
                         <div class="flex items-center bg-black/40 rounded-lg p-1">
@@ -885,8 +885,8 @@ function renderWiki(query = "") {
     .forEach((r) => {
       container.innerHTML += `
                     <div class="glass-panel p-4 flex gap-4 items-center border border-white/5 bg-black/10 hover:border-red-500/30 transition group">
-                        <div class="w-20 h-30 rounded-xl bg-slate-800 flex-shrink-0 flex items-center justify-center text-2xl group-hover:scale-110 transition">
-                            ${r.img ? `<img src="${r.img}" class="w-fit h-fit object-cover rounded-lg">` : r.icon}
+                        <div class="w-20 h-32 rounded-xl bg-slate-800 flex-shrink-0 flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                            ${r.img ? `<img src="${r.img}" class="w-full h-full object-cover rounded-lg">` : r.icon}
                         </div>
                         <div class="overflow-hidden">
                             <div class="flex items-center gap-2 mb-1">
